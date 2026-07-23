@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Warm Handcraft palette ── */
+  --color-background: #fff9f0;
+  --color-surface: #fffef9;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #f2ece3;
+
+  --color-fg: #1a1105;
+  --color-fg-muted: #6d6152;
+  --color-fg-subtle: #a69887;
+
+  --color-accent: oklch(0.55 0.09 60);
+  --color-accent-fg: #ffffff;
+
+  --color-border: #e4ddd4;
+  --color-border-hairline: #eee8df;
+
+  --color-destructive: #c9302d;
+  --color-on-destructive: #ffffff;
+
+  /* ── Typography: Alegreya folio ── */
+  --font-serif: "Alegreya", Georgia, "Times New Roman", serif;
+  --font-sans: "Alegreya Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+
+  /* ── Radius — zero radius as directed ── */
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+
+  /* ── Reading measure ── */
+  --width-reading: 68ch;
+  --width-rail: 280px;
+}
+
+/* ── Base layer ── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-fg);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-border-hairline);
+    margin: 2rem 0;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 300ms ease-in-out;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  /* ── Warm irregular underlines for accent links ── */
+  .warm-underline {
+    text-decoration: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='4' viewBox='0 0 100 4'%3E%3Cpath d='M0 3 Q25 0 50 3 T100 2' fill='none' stroke='%23986438' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 100px 4px;
+    padding-bottom: 2px;
+  }
+  .warm-underline:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='4' viewBox='0 0 100 4'%3E%3Cpath d='M0 3 Q25 0 50 3 T100 2' fill='none' stroke='%237a4e28' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  /* ── Hand-drawn annotation arrows ── */
+  .hand-arrow {
+    display: inline-block;
+    width: 48px;
+    height: 20px;
+    vertical-align: middle;
+    margin-left: 0.25rem;
+  }
+
+  /* ── Sticker-style imagery ── */
+  .sticker {
+    display: inline-block;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(27, 17, 6, 0.12);
+    transform: rotate(-2deg);
+    transition: transform 300ms ease-in-out;
+  }
+  .sticker:hover {
+    transform: rotate(1deg);
+  }
+
+  /* ── Article + right rail layout ── */
+  .article-with-rail {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch) 280px;
+    gap: 4rem;
+    justify-content: center;
+  }
+
+  .article-main {
+    min-width: 0;
+  }
+
+  .article-rail {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+  }
+
+  /* ── Rail drops below content under 1024px ── */
+  @media (max-width: 1023px) {
+    .article-with-rail {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .article-rail {
+      position: static;
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+
+  /* ── Prose for rendered recipe content ── */
+  .prose-custom h2 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-fg);
+  }
+
+  .prose-custom h3 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-fg);
+  }
+
+  .prose-custom p {
+    margin-bottom: 1.15rem;
+    line-height: 1.75;
+  }
+
+  .prose-custom ul,
+  .prose-custom ol {
+    margin-bottom: 1.15rem;
+    padding-left: 1.5rem;
+  }
+
+  .prose-custom li {
+    margin-bottom: 0.35rem;
+    line-height: 1.7;
+  }
+
+  .prose-custom strong {
+    font-weight: 600;
+  }
+
+  .prose-custom em {
+    font-style: italic;
+  }
+
+  .prose-custom blockquote {
+    border-left: 2px solid var(--color-accent);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--color-fg-muted);
+  }
+
+  .prose-custom hr {
+    border: none;
+    border-top: 1px solid var(--color-border-hairline);
+    margin: 2.25rem 0;
+  }
+
+  .prose-custom code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--color-surface-muted);
+    padding: 0.125em 0.375em;
+  }
+
+  /* ── Organic divider wave ── */
+  .wave-divider {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+}
+
+/* ── Slow-breath ambient animations ── */
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.ambient-breathe {
+  animation: breathe 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.ambient-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-breathe,
+  .ambient-float {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
