@@ -1,6 +1,7 @@
 # Recipe Docs Site — production-ready V recipe manager starter
 
-**Recipe Docs Site** is a free, open-source recipe manager built with V. A Next.js (app router) documentation site for recipes. Run it locally, deploy it as a self-hosted recipe manager, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+A Next.js (app router) documentation site for recipes. That's **Recipe Docs Site** — a Apache-2.0-licensed, open-source recipe manager in V you can self-host and modify freely. Fork Recipe Docs Site, run it, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang) for a custom Recipe Docs Site build with full rebrand rights.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-V-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,7 +17,7 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Recipe Docs Site demo — recipe manager built with V](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+▶ **[Video walkthrough](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang)** — see the app in action on the cenius.ai project page · [MP4 file](.github/media/demo.mp4)
 
 ## Screenshots
 
@@ -88,7 +89,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-V application, delivered as a complete, runnable project (34 files). Top-level layout: `app/`, `content/`, `lib/`, `public/`, `scripts/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
+The repository contains 34 files of V source, organised under `app/`, `content/`, `lib/`, `public/`, `scripts/`. The setup script (`install.sh`) installs runtime dependencies and loads a starter dataset so the app is immediately usable. Full setup details: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
@@ -96,21 +97,21 @@ V application, delivered as a complete, runnable project (34 files). Top-level l
 
 Clone this repository and run `./install.sh`, then start the app as described in [`INSTALL.md`](INSTALL.md). Recipe Docs Site is fully self-hostable — no external services are required to try it.
 
-### What is Recipe Docs Site built with?
+### Can non-developers customise Recipe Docs Site?
 
-Recipe Docs Site is a V application — and this repository holds the complete, runnable source, not a stripped-down sample. Highlights include search Results Page.
+Describe what you want changed on [cenius.ai](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang) — no code editing needed; the platform produces a fresh build you can download and deploy.
 
-### Does the Recipe Docs Site license allow commercial use?
+### What license does Recipe Docs Site use?
 
-It is. Apache-2.0 licensing means you can build a product on it, sell it, or use it inside a company with no fees. Details: [LICENSE](LICENSE).
+The code is under the Apache-2.0 license, which allows commercial use without restriction. You can build, sell, and deploy it freely. Full text: [LICENSE](LICENSE).
 
 ### Is white-labeling Recipe Docs Site allowed?
 
-Yes. You can edit the source directly under the MIT license, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang) — the platform route grants full rebrand and relicense rights over your derivative.
+Rebranding is straightforward under the MIT license — change what you want in the source. Or [open it on cenius.ai](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang): the platform handles the changes and grants full rebrand rights on the result.
 
-### Can I change Recipe Docs Site without writing code?
+### What is Recipe Docs Site built with?
 
-Describe what you want changed on [cenius.ai](https://cenius.ai/marketplace/p/recipe-docs-site?ref=gh&utm_campaign=recipe-docs-site-vlang) — no code editing needed; the platform produces a fresh build you can download and deploy.
+Recipe Docs Site is a V application — and this repository holds the complete, runnable source, not a stripped-down sample. Highlights include search Results Page.
 
 ## License & rebranding
 
